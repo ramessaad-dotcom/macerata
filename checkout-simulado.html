@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout (demonstração) | Macerata Store</title>
+<meta name="description" content="Checkout simulado da Macerata Store — demonstração, nenhuma compra real.">
+<link rel="stylesheet" href="assets/css/loja.css">
+</head>
+<body>
+<div class="faixa-topo">Demonstração — site em construção para Macerata Store · Frete grátis em pedidos acima de R$ 199 (condição ilustrativa)</div>
+<header class="header">
+  <a class="logo" href="index.html">MACERATA<span>STORE</span></a>
+  <form class="busca" action="busca.html" method="get">
+    <input type="search" name="q" placeholder="Busque por scarpin, sandália, tamanco..." aria-label="Buscar produtos">
+    <button type="submit">Buscar</button>
+  </form>
+  <a class="carrinho" href="checkout-simulado.html">Carrinho <span id="cart-count">0</span></a>
+</header>
+<nav class="nav-categorias"><a href="categoria/mocassins.html">Mocassins</a><a href="categoria/sandalias.html">Sandálias</a><a href="categoria/scarpins.html">Scarpins</a><a href="categoria/tamancos.html">Tamancos</a><a href="categoria/tenis.html">Tênis</a><a href="index.html#ofertas">Ofertas</a></nav>
+<script>window.BASE="";</script>
+
+<main class="checkout">
+  <h1 class="titulo-pagina">Finalizar compra <span class="selo-demo">DEMONSTRAÇÃO</span></h1>
+  <p class="aviso-demo big">Este é um checkout SIMULADO do site em construção. Nenhum pagamento é processado e nenhum pedido real é criado.</p>
+  <div id="checkout-itens"></div>
+  <form onsubmit="return finalizarDemo(event)">
+    <label>Nome completo <input required></label>
+    <label>E-mail <input type="email" required></label>
+    <label>Endereço de entrega <input required></label>
+    <label>Pagamento
+      <select><option>Pix (simulado)</option><option>Cartão de crédito (simulado)</option><option>Boleto (simulado)</option></select></label>
+    <button class="btn-comprar big" type="submit">Confirmar pedido (simulação)</button>
+  </form>
+  <p id="pedido-ok" class="ok-msg"></p>
+</main>
+
+<footer class="footer">
+  <div class="footer-cols">
+    <div>
+      <p class="logo logo-rodape">MACERATA<span>STORE</span></p>
+      <p>Calçados femininos com conforto e elegância. Fábrica em Birigui/SP — materiais sintéticos e veganos.</p>
+      <p class="slogan">"Caminhe com confiança, qualidade e elegância. Use MACERATA!"</p>
+    </div>
+    <div><h4>Categorias</h4><ul><li><a href="categoria/mocassins.html">Mocassins</a></li><li><a href="categoria/sandalias.html">Sandálias</a></li><li><a href="categoria/scarpins.html">Scarpins</a></li><li><a href="categoria/tamancos.html">Tamancos</a></li><li><a href="categoria/tenis.html">Tênis</a></li></ul></div>
+    <div><h4>Institucional</h4><ul>
+      <li>Quem somos</li><li>Trocas e devoluções</li><li>Política de privacidade</li><li>Fale conosco</li>
+    </ul></div>
+    <div><h4>Newsletter</h4>
+      <p>Receba novidades e ofertas da Macerata Store.</p>
+      <form class="newsletter" onsubmit="return assinarNewsletter(event)"><input type="email" required placeholder="Seu e-mail"><button>Assinar</button></form>
+      <p id="newsletter-msg" class="ok-msg"></p>
+    </div>
+  </div>
+  <p class="rodape-final">Demonstração — site em construção para Macerata Store. Preços e condições ilustrativos, baseados na vitrine pública da marca. Nenhuma compra real é processada nesta demonstração.</p>
+</footer>
+<script src="assets/js/loja.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tênis | Macerata Store</title>
+<meta name="description" content="Tênis Macerata Store: 2 modelos com desconto. Calçados femininos com conforto e elegância.">
+<link rel="stylesheet" href="../assets/css/loja.css">
+</head>
+<body>
+<div class="faixa-topo">Demonstração — site em construção para Macerata Store · Frete grátis em pedidos acima de R$ 199 (condição ilustrativa)</div>
+<header class="header">
+  <a class="logo" href="../index.html">MACERATA<span>STORE</span></a>
+  <form class="busca" action="../busca.html" method="get">
+    <input type="search" name="q" placeholder="Busque por scarpin, sandália, tamanco..." aria-label="Buscar produtos">
+    <button type="submit">Buscar</button>
+  </form>
+  <a class="carrinho" href="../checkout-simulado.html">Carrinho <span id="cart-count">0</span></a>
+</header>
+<nav class="nav-categorias"><a href="../categoria/mocassins.html">Mocassins</a><a href="../categoria/sandalias.html">Sandálias</a><a href="../categoria/scarpins.html">Scarpins</a><a href="../categoria/tamancos.html">Tamancos</a><a href="../categoria/tenis.html">Tênis</a><a href="../index.html#ofertas">Ofertas</a></nav>
+<script>window.BASE="../";</script>
+
+<main>
+  <nav class="migalha"><a href="../index.html">Início</a> · Tênis</nav>
+  <h1 class="titulo-pagina">Tênis <small>(2 produtos)</small></h1>
+  <div class="filtros">
+    <label>Ordenar: <select id="ordenar" onchange="ordenarCards(this.value)">
+      <option value="desconto">Maior desconto</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option>
+    </select></label>
+    <label>Buscar nesta categoria: <input type="search" oninput="filtrarCards(this.value)" placeholder="filtrar..."></label>
+  </div>
+  <div class="grade-produtos" id="grade"><article class="card" data-titulo="tênis feminino macerata sola alto plataforma confortável pingente cristal branco">
+  <a class="card-img" href="../produto/tenis-feminino-macerata-sola-alto-plataforma-confortavel-pingente-cris.html"><span class="selo-desconto">-45%</span><img src="../assets/produtos/tenis-feminino-macerata-sola-alto-plataforma-confortavel-pingente-cris/foto-1.jpg" alt="Tênis Feminino Macerata Sola Alto Plataforma Confortável Pingente Cristal Branco" loading="lazy"></a>
+  <div class="card-info">
+    <h3><a href="../produto/tenis-feminino-macerata-sola-alto-plataforma-confortavel-pingente-cris.html">Tênis Feminino Macerata Sola Alto Plataforma Confortável Pingente Cristal Branco</a></h3>
+    <p class="preco-de">R$ 180,00</p>
+    <p class="preco-por">R$ 99,90</p>
+    <p class="parcela">em até 3x sem juros (ilustrativo)</p>
+    <button class="btn-quick" onclick="quickView('tenis-feminino-macerata-sola-alto-plataforma-confortavel-pingente-cris')">Quick view</button>
+    <a class="btn-comprar" href="../produto/tenis-feminino-macerata-sola-alto-plataforma-confortavel-pingente-cris.html">Ver produto</a>
+  </div>
+</article><article class="card" data-titulo="tênis feminino macerata com corrente dourada">
+  <a class="card-img" href="../produto/tenis-feminino-macerata-com-corrente-dourada.html"><span class="selo-desconto">-45%</span><img src="../assets/produtos/tenis-feminino-macerata-com-corrente-dourada/foto-1.jpg" alt="Tênis Feminino Macerata com Corrente Dourada" loading="lazy"></a>
+  <div class="card-info">
+    <h3><a href="../produto/tenis-feminino-macerata-com-corrente-dourada.html">Tênis Feminino Macerata com Corrente Dourada</a></h3>
+    <p class="preco-de">R$ 180,00</p>
+    <p class="preco-por">R$ 99,90</p>
+    <p class="parcela">em até 3x sem juros (ilustrativo)</p>
+    <button class="btn-quick" onclick="quickView('tenis-feminino-macerata-com-corrente-dourada')">Quick view</button>
+    <a class="btn-comprar" href="../produto/tenis-feminino-macerata-com-corrente-dourada.html">Ver produto</a>
+  </div>
+</article></div>
+</main>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Tênis Feminino Macerata Sola Alto Plataforma Confortável Pingente Cristal Branco"}, {"@type": "ListItem", "position": 2, "name": "Tênis Feminino Macerata com Corrente Dourada"}]}</script>
+
+<footer class="footer">
+  <div class="footer-cols">
+    <div>
+      <p class="logo logo-rodape">MACERATA<span>STORE</span></p>
+      <p>Calçados femininos com conforto e elegância. Fábrica em Birigui/SP — materiais sintéticos e veganos.</p>
+      <p class="slogan">"Caminhe com confiança, qualidade e elegância. Use MACERATA!"</p>
+    </div>
+    <div><h4>Categorias</h4><ul><li><a href="../categoria/mocassins.html">Mocassins</a></li><li><a href="../categoria/sandalias.html">Sandálias</a></li><li><a href="../categoria/scarpins.html">Scarpins</a></li><li><a href="../categoria/tamancos.html">Tamancos</a></li><li><a href="../categoria/tenis.html">Tênis</a></li></ul></div>
+    <div><h4>Institucional</h4><ul>
+      <li>Quem somos</li><li>Trocas e devoluções</li><li>Política de privacidade</li><li>Fale conosco</li>
+    </ul></div>
+    <div><h4>Newsletter</h4>
+      <p>Receba novidades e ofertas da Macerata Store.</p>
+      <form class="newsletter" onsubmit="return assinarNewsletter(event)"><input type="email" required placeholder="Seu e-mail"><button>Assinar</button></form>
+      <p id="newsletter-msg" class="ok-msg"></p>
+    </div>
+  </div>
+  <p class="rodape-final">Demonstração — site em construção para Macerata Store. Preços e condições ilustrativos, baseados na vitrine pública da marca. Nenhuma compra real é processada nesta demonstração.</p>
+</footer>
+<script src="../assets/js/loja.js"></script>
+</body>
+</html>
