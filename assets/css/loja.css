@@ -104,3 +104,16 @@ main{max-width:1240px;margin:0 auto;padding:1.2rem}
   .header{gap:.6rem}
   .logo{font-size:1.3rem}
 }
+
+/* Frete (Melhor Envio) — checkout */
+.frete-box{border:1px solid #e5ddcb;border-radius:12px;padding:1rem 1.1rem;margin:1.1rem 0;background:#fffdf7}
+.frete-box h2{font-size:1.05rem;margin:0 0 .6rem}
+.frete-box label{display:block;margin-bottom:.6rem;font-weight:600}
+.frete-box input[type="text"],.frete-box input:not([type]){width:100%}
+.frete-box #cep-frete{display:block;width:100%;margin-top:.3rem;padding:.6rem .7rem;border:1px solid #cfc4a6;border-radius:8px;font-size:1rem}
+.frete-msg{margin-top:.7rem;color:#5c5342}
+.frete-nota{margin-top:.7rem;font-size:.8rem;color:#8a7f68}
+.frete-simulado{margin-top:.7rem;background:#fde8e8;border:1px solid #e5a3a3;color:#8a1f1f;border-radius:8px;padding:.5rem .8rem;font-weight:700;font-size:.85rem}
+.frete-opcao{display:flex;align-items:center;gap:.5rem;border:1px solid #e5ddcb;border-radius:8px;padding:.55rem .8rem;margin-top:.5rem;cursor:pointer;background:#fff}
+.frete-opcao:hover{border-color:var(--dourado)}
+.frete-opcao strong{margin-left:auto}

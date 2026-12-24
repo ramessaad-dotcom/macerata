@@ -24,6 +24,13 @@
   <h1 class="titulo-pagina">Finalizar compra <span class="selo-demo">DEMONSTRAÇÃO</span></h1>
   <p class="aviso-demo big">Este é um checkout SIMULADO do site em construção. Nenhum pagamento é processado e nenhum pedido real é criado.</p>
   <div id="checkout-itens"></div>
+  <section class="frete-box">
+    <h2>Calcular o frete</h2>
+    <label>CEP de entrega <input id="cep-frete" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9"></label>
+    <button type="button" class="btn-comprar" onclick="calcularFrete()">Calcular frete</button>
+    <div id="frete-resultado"></div>
+    <p class="frete-nota">Cotação via Melhor Envio (Correios e transportadoras). Com a conta da loja conectada, os valores são reais; sem a conexão, o frete é calculado no fechamento com o lojista.</p>
+  </section>
   <form onsubmit="return finalizarDemo(event)">
     <label>Nome completo <input required></label>
     <label>E-mail <input type="email" required></label>

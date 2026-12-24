@@ -59,16 +59,69 @@ function renderBusca(q) {
     <p class="preco-de">${brl(p.preco_lista)}</p><p class="preco-por">${brl(p.preco_atual)}</p>
     <a class="btn-comprar" href="${base}produto/${p.slug}.html">Ver produto</a></div></article>`).join("");
 }
+let freteAtual = { preco: 0, rotulo: "a combinar" };
+function subtotalCarrinho() {
+  return carrinho.reduce((s, slug) => { const p = acharProduto(slug); return s + (p ? p.preco_atual : 0); }, 0);
+}
+function renderTotais() {
+  const el = document.getElementById("checkout-totais"); if (!el) return;
+  const sub = subtotalCarrinho();
+  const freteTxt = freteAtual.preco > 0 ? brl(freteAtual.preco) : freteAtual.rotulo;
+  el.innerHTML = `<p style="margin-top:.6rem">Subtotal: <strong>${brl(sub)}</strong></p>` +
+    `<p>Frete: <strong>${freteTxt}</strong></p>` +
+    `<p style="font-size:1.15rem">Total: <strong>${brl(sub + freteAtual.preco)}</strong></p>`;
+}
 function renderCheckout() {
   const alvo = document.getElementById("checkout-itens"); if (!alvo) return;
-  if (!carrinho.length) { alvo.innerHTML = "<p>Seu carrinho está vazio (demonstração).</p>"; return; }
-  let total = 0;
-  const linhas = carrinho.map(slug => { const p = acharProduto(slug); if (!p) return ""; total += p.preco_atual; return `<p>${p.titulo} — <strong>${brl(p.preco_atual)}</strong></p>`; }).join("");
-  alvo.innerHTML = linhas + `<p style="margin-top:.6rem;font-size:1.15rem">Total (simulado): <strong>${brl(total)}</strong></p>`;
+  if (!carrinho.length) { freteAtual = { preco: 0, rotulo: "a combinar" }; alvo.innerHTML = "<p>Seu carrinho está vazio (demonstração).</p>"; return; }
+  const linhas = carrinho.map(slug => { const p = acharProduto(slug); if (!p) return ""; return `<p>${p.titulo} — <strong>${brl(p.preco_atual)}</strong></p>`; }).join("");
+  alvo.innerHTML = linhas + `<div id="checkout-totais"></div>`;
+  renderTotais();
+}
+// Cotação de frete via Melhor Envio (endpoint próprio /api/frete — o token
+// fica no servidor, nunca no navegador). Sem a conta da loja conectada, o
+// endpoint responde "indisponivel" e mostramos o fechamento com o lojista:
+// NENHUM preço de frete inventado é exibido.
+async function calcularFrete() {
+  const box = document.getElementById("frete-resultado"); if (!box) return;
+  const cep = (document.getElementById("cep-frete").value || "").replace(/\D/g, "");
+  if (!/^\d{8}$/.test(cep)) { box.innerHTML = "<p class='frete-msg'>Informe um CEP válido (8 dígitos) para calcular o frete.</p>"; return; }
+  if (!carrinho.length) { box.innerHTML = "<p class='frete-msg'>Seu carrinho está vazio.</p>"; return; }
+  box.innerHTML = "<p class='frete-msg'>Calculando o frete…</p>";
+  const qtd = {};
+  carrinho.forEach(slug => { qtd[slug] = (qtd[slug] || 0) + 1; });
+  const itens = Object.keys(qtd).map(slug => ({ slug, quantidade: qtd[slug] }));
+  try {
+    const r = await fetch((window.BASE || "") + "api/frete", {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ cep, itens }),
+    });
+    const d = await r.json();
+    if (!d.ok) { box.innerHTML = `<p class='frete-msg'>${d.mensagem || "Não foi possível calcular o frete agora."}</p>`; return; }
+    if (d.modo === "indisponivel" || !d.opcoes || !d.opcoes.length) {
+      freteAtual = { preco: 0, rotulo: "calculado no fechamento com o lojista" };
+      box.innerHTML = `<p class='frete-msg'>${d.mensagem || "Frete calculado no fechamento com o lojista."}</p>`;
+      renderTotais(); return;
+    }
+    const selo = d.simulado ? "<p class='frete-simulado'>AMBIENTE DE TESTE — valores simulados, não são cotações reais.</p>" : "";
+    window._freteOpcoes = d.opcoes;
+    box.innerHTML = selo + d.opcoes.map((o, i) =>
+      `<label class="frete-opcao"><input type="radio" name="frete-opcao" ${i === 0 ? "checked" : ""} onchange="selecionarFrete(${i})"> <span>${o.transportadora} — ${o.servico}</span> <strong>${brl(o.preco)}</strong> <small>(${o.prazo_dias} dia(s) úteis)</small></label>`
+    ).join("");
+    selecionarFrete(0);
+  } catch (e) {
+    box.innerHTML = "<p class='frete-msg'>Não foi possível calcular o frete agora. Ele será fechado com o lojista.</p>";
+  }
+}
+function selecionarFrete(i) {
+  const o = (window._freteOpcoes || [])[i]; if (!o) return;
+  freteAtual = { preco: o.preco, rotulo: o.transportadora + " " + o.servico };
+  renderTotais();
 }
 function finalizarDemo(e) {
   e.preventDefault();
-  document.getElementById("pedido-ok").textContent = "Pedido simulado registrado com sucesso (demonstração — nenhum pedido real foi criado).";
+  const freteTxt = freteAtual.preco > 0 ? ` Frete escolhido: ${freteAtual.rotulo} (${brl(freteAtual.preco)}).` : " Frete: calculado no fechamento com o lojista.";
+  document.getElementById("pedido-ok").textContent = "Pedido simulado registrado com sucesso (demonstração — nenhum pedido real foi criado)." + freteTxt;
   carrinho = []; salvarCarrinho(); renderCheckout();
   return false;
 }
